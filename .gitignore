@@ -7,7 +7,7 @@ env/
 .env
 backend/.env
 
-# Byte-compiled / optimized files
+# Byte-compiled or optimized files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -25,3 +25,7 @@ backend/media/
 .idea/
 *.swp
 *.swo
+
+# Database exports and backups may contain personal or authentication data.
+/database/*.sql
+/database/**/*.sql
