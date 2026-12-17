@@ -2,9 +2,9 @@
 
 {% block title %}
   {% if user.role == 'ADMIN' %}
-    Higher Access Dashboard · SUT Campus Desk
+    Higher Access Dashboard · SCMS
   {% else %}
-    {{ department.name|default:"Department" }} Complaints Inbox · SUT Campus Desk
+    {{ department.name|default:"Department" }} Complaints Inbox · SCMS
   {% endif %}
 {% endblock %}
 
