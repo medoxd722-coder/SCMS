@@ -1,4 +1,5 @@
-<title>Campus Desk</title>
+<title>SCMS</title>
+<link rel="icon" type="image/png" href="../frontend/static/images/scms-favicon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -374,7 +375,7 @@ var CATS=[
   {id:'campus',n:'Labs, library & facilities',d:'facilities'}
 ];
 var C={};CATS.forEach(function(c){C[c.id]=c});
-var UNI={name:'University',year:'2026/27',term:'Fall semester',week:6}; var TICKET_ST={submitted:'Submitted',underreview:'Under review',assigned:'Assigned',inprogress:'In progress',resolved:'Resolved',closed:'Closed'};var TICKET_STATES=Object.keys(TICKET_ST);function isResolved(t){return t.status==='resolved'||t.status==='closed'||t.status==='solved'}
+var UNI={name:'SCMS',year:'2026/27',term:'Fall semester',week:6}; var TICKET_ST={submitted:'Submitted',underreview:'Under review',assigned:'Assigned',inprogress:'In progress',resolved:'Resolved',closed:'Closed'};var TICKET_STATES=Object.keys(TICKET_ST);function isResolved(t){return t.status==='resolved'||t.status==='closed'||t.status==='solved'}
 var FACS=[{id:'eng',n:'Engineering'},{id:'cs',n:'Computer Science'},{id:'bus',n:'Business'},{id:'pharm',n:'Pharmacy'}];
 var FC={};FACS.forEach(function(f){FC[f.id]=f});
 var STUDENT={id:'210045318',name:'Omar Hassan',fac:'eng',program:'Mechatronics Engineering',level:'Year 3',advisor:'Dr. Salma Nabil',email:'omar.hassan@student.ntu.example.edu'};
@@ -437,7 +438,7 @@ function seed(){
       status:t[8]!=null?'resolved':(t[7]!=null?'inprogress':'submitted'),created:created,
       firstResponse:t[7]!=null?created+t[7]*H:null,solvedAt:t[8]!=null?created+t[8]*H:null,messages:msgs};
   });
-  var ANN=[{id:'n1',tag:'Registration',title:'Add/drop period closes on Thursday',body:'Submit course changes in the portal before 3 PM. Late drops need advisor approval and a valid reason.',by:'Registrar',ts:now-5*H},{id:'n2',tag:'IT',title:'Portal maintenance on Friday, 2 to 4 AM',body:'Registration, grades and Campus Desk will be unavailable for two hours.',by:'IT Services',ts:now-30*H},{id:'n3',tag:'Exams',title:'Midterm schedule published',body:'Check your exam dates and rooms in the portal. Report any clash through a complaint.',by:'Office of the Dean',ts:now-3*24*H}];
+  var ANN=[{id:'n1',tag:'Registration',title:'Add/drop period closes on Thursday',body:'Submit course changes in the portal before 3 PM. Late drops need advisor approval and a valid reason.',by:'Registrar',ts:now-5*H},{id:'n2',tag:'IT',title:'Portal maintenance on Friday, 2 to 4 AM',body:'Registration, grades and SCMS will be unavailable for two hours.',by:'IT Services',ts:now-30*H},{id:'n3',tag:'Exams',title:'Midterm schedule published',body:'Check your exam dates and rooms in the portal. Report any clash through a complaint.',by:'Office of the Dean',ts:now-3*24*H}];
   return {announcements:ANN,posts:posts,archive:archive,complaints:T,nextComplaint:2001+T.length,nextPost:posts.length+1};
 }
 
@@ -470,7 +471,7 @@ var IC={
 function go(v,opts){S.view=v;if(opts)Object.keys(opts).forEach(function(k){S.ui[k]=opts[k]});render();window.scrollTo(0,0)}
 
 /* ---------- shells ---------- */
-function crest(sz){return '<svg class="crest" width="'+sz+'" height="'+Math.round(sz*1.15)+'" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 2 4 8v14c0 11 7 19 16 22 9-3 16-11 16-22V8z" fill="#14264A" stroke="#FFC933" stroke-width="2"/><path d="M12 23.5c3-1.6 5.5-1.4 8 .5 2.5-1.9 5-2.1 8-.5V32c-3-1.6-5.5-1.4-8 .5-2.5-1.9-5-2.1-8-.5z" fill="none" stroke="#FFC933" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 24v8.5" stroke="#FFC933" stroke-width="1.6"/><path d="M20 10l2 4.2 4.6.6-3.3 3.2.8 4.5-4.1-2.2-4.1 2.2.8-4.5-3.3-3.2 4.6-.6z" fill="#FFC933"/></svg>'}
+function crest(sz){return '<img class="crest" src="../frontend/static/images/scms-logo.png" width="'+sz+'" height="'+sz+'" style="object-fit:contain;background:#fff;border-radius:6px" alt="">'}
 function uniBar(){return '<div class="uni"><div class="wrap"><span>'+UNI.name+' · Official student portal</span><span>Academic year '+UNI.year+' · '+UNI.term+' · Week '+UNI.week+'</span></div></div>'}
 function notifs(){
   var u=S.user,out=[],T=D().complaints,P=D().posts;
@@ -503,10 +504,10 @@ function header(){
     nav='<nav class="nav" aria-label="Main"><button data-act="scroll" data-t="problem">The problem</button><button data-act="scroll" data-t="how">How it works</button><button data-act="scroll" data-t="access">Access levels</button><button data-act="scroll" data-t="why">Why it wins</button></nav>'+
       '<div class="who"><button class="btn primary sm" data-act="nav" data-v="login">Sign in</button></div>';
   }
-  return '<header class="top"><div class="wrap"><button class="brand" data-act="nav" data-v="'+(u?'home':'landing')+'" aria-label="'+UNI.name+' Campus Desk home">'+crest(28)+'<span class="bt"><b>'+UNI.name+'</b><small>Campus Desk · Student Complaint Desk</small></span></button>'+nav+'</div></header>';
+  return '<header class="top"><div class="wrap"><button class="brand" data-act="nav" data-v="'+(u?'home':'landing')+'" aria-label="'+UNI.name+' home">'+crest(28)+'<span class="bt"><b>'+UNI.name+'</b><small>Complaint Management System</small></span></button>'+nav+'</div></header>';
 }
 function roleLabel(u){return u.role==='student'?FC[u.fac].n+' · ID '+u.id:u.role==='advisor'?'Advisor · '+DEPTS[u.dept].n:'Higher access'}
-function footer(){return '<footer class="foot2"><div class="wrap"><div><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">'+crest(26)+'<b style="font:700 16px var(--f-display)">'+UNI.name+'</b></div><p>Campus Desk is the student complaint module of the university portal. Every complaint reaches the office that can solve it.</p></div>'+
+function footer(){return '<footer class="foot2"><div class="wrap"><div><div style="display:flex;gap:10px;align-items:center;margin-bottom:10px">'+crest(26)+'<b style="font:700 16px var(--f-display)">'+UNI.name+'</b></div><p>SCMS is the student complaint module of the university portal. Every complaint reaches the office that can solve it.</p></div>'+
   '<div><h4>Student Voice</h4><ul><li>Public forum and upvotes</li><li>Make a complaint to the right department</li><li>Complaint answers archive</li></ul></div>'+
   '<div><h4>Need help signing in?</h4><ul><li>Student Affairs, Building A, Room 112</li><li>Sun to Thu, 9 AM to 3 PM</li><li class="mono">studentvoice@ntu.example.edu</li></ul></div>'+
   '<div class="fine">Prototype with demo data. Nothing here is sent to real staff.</div></div></footer>'}
@@ -621,7 +622,7 @@ function vLogin(){
   var idLabel=role==='student'?'Student ID':'Staff ID';
   var idDef=role==='student'?STUDENT.id:role==='advisor'?'S-1042':MGR.id;
   var dept=dr('dept','registrar'),fac=dr('fac','eng');
-  return '<section class="login"><div class="wrap"><aside>'+crest(44)+'<h2>'+UNI.name+' student portal</h2><p>Sign in to Campus Desk, the complaint module of the portal. This demo lets you try all three access levels with any password.</p><ul><li>Students post, upvote, open complaints and search answers</li><li>Advisors handle and assign department complaints</li><li>Higher access manages all complaints, announcements, forum updates and reports</li></ul><p style="font-size:13px">The live version uses the university single sign-on, so students sign in once for every portal service.</p></aside>'+
+  return '<section class="login"><div class="wrap"><aside>'+crest(44)+'<h2>'+UNI.name+' student portal</h2><p>Sign in to SCMS, the complaint module of the portal. This demo lets you try all three access levels with any password.</p><ul><li>Students post, upvote, open complaints and search answers</li><li>Advisors handle and assign department complaints</li><li>Higher access manages all complaints, announcements, forum updates and reports</li></ul><p style="font-size:13px">The live version uses the university single sign-on, so students sign in once for every portal service.</p></aside>'+
   '<form data-form="login" novalidate><div><b>Choose how to sign in</b></div>'+
   '<div class="rolepick" role="radiogroup" aria-label="Access level">'+
     [['student','Student','Make complaints, use forum and archive'],['advisor','Advisor','Review, assign and resolve department complaints'],['mgr','Higher access','Manage all university operations']].map(function(r){return '<label><input type="radio" name="role" value="'+r[0]+'" data-bind="role" data-live="rerender"'+(role===r[0]?' checked':'')+'><b>'+r[1]+'</b><small>'+r[2]+'</small></label>'}).join('')+'</div>'+

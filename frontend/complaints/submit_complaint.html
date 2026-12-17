@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}New Complaint · SUT Campus Desk{% endblock %}
+{% block title %}New Complaint · SCMS{% endblock %}
 
 {% block content %}
 <div class="wrap app">
@@ -107,7 +107,7 @@
           <p>
             <span class="muted">Student</span><br>
             {% if user.is_authenticated %}
-              <b>{{ user.get_full_name|default:user.username }}</b> · ID {{ user.university_id|default:"SUT-Student" }}
+              <b>{{ user.get_full_name|default:user.username }}</b> · ID {{ user.university_id|default:"SCMS-USER" }}
             {% else %}
               <b>Student Credentials</b>
             {% endif %}
@@ -123,9 +123,9 @@
           <p>
             <span class="muted">Email</span><br>
             {% if user.is_authenticated %}
-              <b>{{ user.email|default:"student@sut.example.edu" }}</b>
+              <b>{{ user.email|default:"student@scms.example.edu" }}</b>
             {% else %}
-              <b>guest@student.sut.example.edu</b>
+              <b>guest@scms.example.edu</b>
             {% endif %}
           </p>
         </div>
@@ -180,8 +180,8 @@
       keywords: ['wifi', 'wi-fi', 'internet', 'disconnect', 'network'],
       title: 'Wi-Fi asks for login or disconnects in lecture halls',
       steps: [
-        'Forget the "SUT-Student" network in your device Wi-Fi settings.',
-        'Turn off "Randomized MAC Address" (Private Wi-Fi Address) for SUT-Student.',
+        'Forget your university student Wi-Fi network in your device settings.',
+        'Turn off "Randomized MAC Address" (Private Wi-Fi Address) for that network.',
         'Sign in once using your University ID and password.',
         'If problem persists, check that you do not have an active VPN.'
       ]

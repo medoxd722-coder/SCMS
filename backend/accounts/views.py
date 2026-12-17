@@ -36,7 +36,7 @@ def login_view(request):
                     username=id_val,
                     university_id=id_val,
                     role=User.Role.STUDENT,
-                    email=f"{id_val}@student.sut.example.edu",
+                    email=f"{id_val}@student.scms.example.edu",
                     first_name='Student',
                     last_name=id_val,
                 )

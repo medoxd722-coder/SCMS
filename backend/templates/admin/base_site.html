@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ title }} | SCMS Admin Portal{% endblock %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <link rel="icon" type="image/png" sizes="128x128" href="{% static 'images/scms-favicon.png' %}">
+  <style>
+    #site-name .scms-admin-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+    }
+    #site-name .scms-admin-brand img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+      padding: 2px;
+      border-radius: 8px;
+      background: #fff;
+    }
+    #site-name .scms-admin-brand span {
+      font-size: 20px;
+      font-weight: 600;
+    }
+  </style>
+{% endblock %}
+
+{% block branding %}
+  <h1 id="site-name">
+    <a href="{% url 'admin:index' %}" class="scms-admin-brand">
+      <img src="{% static 'images/scms-logo.png' %}" alt="">
+      <span>SCMS Admin Portal</span>
+    </a>
+  </h1>
+{% endblock %}

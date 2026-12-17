@@ -4,7 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}SCMS Campus Desk · Student Complaint Desk{% endblock %}</title>
+  <title>{% block title %}SCMS · Complaint Management System{% endblock %}</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="{% static 'images/scms-favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'images/scms-logo.png' %}">
 
   <!-- Google Fonts: Familjen Grotesk, Public Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +16,7 @@
   <!-- Fallback static stylesheet link -->
   <link rel="stylesheet" href="{% static 'css/campusdesk.css' %}">
 
-  <!-- Embedded Campus Desk Design System (Zero-Dependency Guaranteed) -->
+  <!-- Embedded SCMS Design System (Zero-Dependency Guaranteed) -->
   <style>
     :root {
       --bg: #EDF0F4;
@@ -157,6 +159,7 @@
     .brand b { display: block; font: 700 16px var(--f-display); line-height: 1.1; }
     .brand small { display: block; font: 500 11px var(--f-body); color: var(--muted); line-height: 1.2; margin-top: 2px; }
     .crest { display: block; flex: none; }
+    .brand-logo { display: block; flex: none; width: 48px; height: 48px; padding: 2px; object-fit: contain; border-radius: 8px; background: #fff; }
 
     .nav {
       display: flex;
@@ -778,19 +781,14 @@
 </head>
 <body>
 
-    <!-- Sticky Header with University Crest and Role-Based Navigation -->
+  <!-- Sticky Header with University Crest and Role-Based Navigation -->
   <header class="top">
     <div class="wrap">
       <a class="brand" href="{% url 'home' %}" aria-label="SCMS home">
-        <svg class="crest" width="30" height="35" viewBox="0 0 40 46" aria-hidden="true">
-          <path d="M20 2 4 8v14c0 11 7 19 16 22 9-3 16-11 16-22V8z" fill="#14264A" stroke="#FFC933" stroke-width="2"/>
-          <path d="M12 23.5c3-1.6 5.5-1.4 8 .5 2.5-1.9 5-2.1 8-.5V32c-3-1.6-5.5-1.4-8 .5-2.5-1.9-5-2.1-8-.5z" fill="none" stroke="#FFC933" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M20 24v8.5" stroke="#FFC933" stroke-width="1.6"/>
-          <path d="M20 10l2 4.2 4.6.6-3.3 3.2.8 4.5-4.1-2.2-4.1 2.2.8-4.5-3.3-3.2 4.6-.6z" fill="#FFC933"/>
-        </svg>
+        <img class="brand-logo" src="{% static 'images/scms-logo.png' %}" alt="">
         <span class="bt">
           <b>SCMS</b>
-          <small>Campus Desk · Student Complaint Desk</small>
+          <small>Complaint Management System</small>
         </span>
       </a>
 
@@ -895,15 +893,10 @@
     <div class="wrap">
       <div>
         <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
-          <svg class="crest" width="26" height="30" viewBox="0 0 40 46" aria-hidden="true">
-            <path d="M20 2 4 8v14c0 11 7 19 16 22 9-3 16-11 16-22V8z" fill="#14264A" stroke="#FFC933" stroke-width="2"/>
-            <path d="M12 23.5c3-1.6 5.5-1.4 8 .5 2.5-1.9 5-2.1 8-.5V32c-3-1.6-5.5-1.4-8 .5-2.5-1.9-5-2.1-8-.5z" fill="none" stroke="#FFC933" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M20 24v8.5" stroke="#FFC933" stroke-width="1.6"/>
-            <path d="M20 10l2 4.2 4.6.6-3.3 3.2.8 4.5-4.1-2.2-4.1 2.2.8-4.5-3.3-3.2 4.6-.6z" fill="#FFC933"/>
-          </svg>
+          <img class="crest" src="{% static 'images/scms-logo.png' %}" alt="" width="34" height="34" style="object-fit:contain;background:#fff;border-radius:8px;">
           <b style="font: 700 16px var(--f-display);">SCMS</b>
         </div>
-        <p>Campus Desk is the smart student complaint and inquiry system for El Sewedy University of Technology. Every issue reaches the office and advisor that can solve it.</p>
+        <p>SCMS is the student complaint and inquiry system. Every issue reaches the office and advisor that can solve it.</p>
       </div>
 
       <div>
@@ -920,12 +913,12 @@
         <ul>
           <li>Student Affairs, Building A, Room 112</li>
           <li>Sun to Thu, 9:00 AM to 3:00 PM</li>
-          <li class="mono">studentdesk@sut.example.edu</li>
+          <li class="mono">studentdesk@scms.example.edu</li>
         </ul>
       </div>
 
       <div class="fine">
-        El Sewedy University of Technology (SUT) &copy; 2026 · Smart University Complaint Management System (SCMS)
+        SCMS &copy; 2026 · Smart University Complaint Management System
       </div>
     </div>
   </footer>
