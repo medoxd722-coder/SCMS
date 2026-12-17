@@ -38,16 +38,16 @@ class User(AbstractUser):
         return f"{self.username} ({self.university_id}) - {self.get_role_display()}"
 
     def save(self, *args, **kwargs):
-        """
-        Automatically sync is_staff and is_superuser based on assigned role.
-        Only ADMIN users get Django admin access (is_staff=True, is_superuser=True).
-        Staff and Students manage complaints via frontend dashboards and do not get admin access.
-        """
-        if self.role == self.Role.ADMIN:
-            self.is_staff = True
-            self.is_superuser = True
-        else:
-            self.is_staff = False
-            self.is_superuser = False
+        """Keep Django admin permissions synchronized with the app role.
 
+        Django's createsuperuser command marks an explicit superuser before save.
+        Promote that account to the ADMIN role before deriving Django permissions,
+        so this method does not undo the command's intended privileges.
+        """
+        if self.is_superuser:
+            self.role = self.Role.ADMIN
+
+        is_admin = self.role == self.Role.ADMIN
+        self.is_staff = is_admin
+        self.is_superuser = is_admin
         super().save(*args, **kwargs)
