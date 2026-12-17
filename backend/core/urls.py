@@ -8,10 +8,10 @@ from django.conf.urls.static import static
 from django.shortcuts import render
 from complaints.views import forum_view, archive_view, my_complaints_view
 
-# Django Admin Customization for El Sewedy University of Technology (SUT)
-admin.site.site_header = 'SUT Complaint Management System'
-admin.site.site_title = 'SUT Admin Portal'
-admin.site.index_title = 'Smart University Database Administration'
+# SCMS Django admin branding
+admin.site.site_header = 'SCMS Admin Portal'
+admin.site.site_title = 'SCMS Admin Portal'
+admin.site.index_title = 'SCMS Admin Portal'
 
 
 def home_view(request):
