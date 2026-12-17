@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Complaint Answers Archive · SUT Campus Desk{% endblock %}
+{% block title %}Complaint Answers Archive · SCMS{% endblock %}
 
 {% block content %}
 <div class="wrap app">
@@ -52,7 +52,7 @@
           <summary>
             <div class="row">
               <span class="chip">{{ item.category|default:"General" }}</span>
-              <span>{{ item.department.name|default:"SUT Desk" }}</span>
+              <span>{{ item.department.name|default:"SCMS" }}</span>
               <span>&bull;</span>
               <span>Solved {{ item.updated_at|date:"M d, Y" }}</span>
             </div>
@@ -80,7 +80,7 @@
       {% endfor %}
     {% endif %}
 
-    <!-- Built-in Reference Knowledge Base Answers from SUT Portal -->
+    <!-- Built-in Reference Knowledge Base Answers from SCMS -->
     <details class="ans arc-item" data-cat="grades">
       <summary>
         <div class="row">
@@ -191,7 +191,7 @@
       </summary>
       <div class="in">
         <ol>
-          <li>Forget the "SUT-Student" Wi-Fi network and reconnect.</li>
+          <li>Forget your university student Wi-Fi network and reconnect.</li>
           <li>Turn off "Random MAC address" (Private Address) for this network in your phone or laptop settings.</li>
           <li>If disconnections continue in specific halls, open an IT complaint with your room number.</li>
         </ol>
