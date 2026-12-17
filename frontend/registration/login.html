@@ -1,20 +1,16 @@
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Sign in · SUT Campus Desk{% endblock %}
+{% block title %}Sign in · SCMS{% endblock %}
 
 {% block content %}
 <section class="login">
   <div class="wrap">
     <!-- Left Dark Branded Aside -->
     <aside>
-      <svg class="crest" width="44" height="50" viewBox="0 0 40 46" aria-hidden="true">
-        <path d="M20 2 4 8v14c0 11 7 19 16 22 9-3 16-11 16-22V8z" fill="#14264A" stroke="#FFC933" stroke-width="2"/>
-        <path d="M12 23.5c3-1.6 5.5-1.4 8 .5 2.5-1.9 5-2.1 8-.5V32c-3-1.6-5.5-1.4-8 .5-2.5-1.9-5-2.1-8-.5z" fill="none" stroke="#FFC933" stroke-width="1.6"/>
-        <path d="M20 24v8.5" stroke="#FFC933" stroke-width="1.6"/>
-        <path d="M20 10l2 4.2 4.6.6-3.3 3.2.8 4.5-4.1-2.2-4.1 2.2.8-4.5-3.3-3.2 4.6-.6z" fill="#FFC933"/>
-      </svg>
-      <h2>SUT student portal</h2>
-      <p>Sign in to Campus Desk, the smart student complaint and resolution module of the university portal.</p>
+      <img class="brand-logo" src="{% static 'images/scms-logo.png' %}" alt="SCMS" style="width:64px;height:64px;margin-bottom:12px;border-radius:10px;">
+      <h2>SCMS portal</h2>
+      <p>Sign in to SCMS, the student complaint and resolution system.</p>
       <ul>
         <li><strong>Students:</strong> File confidential complaints, upvote public forum issues, and search verified solved solutions.</li>
         <li><strong>Advisors &amp; Staff:</strong> Department complaints queue, official responses, and resolution archive.</li>
@@ -29,7 +25,7 @@
     <form method="POST" novalidate>
       {% csrf_token %}
       <div>
-        <b style="font-size: 20px; font-family: var(--f-display);">Sign in to Campus Desk</b>
+        <b style="font-size: 20px; font-family: var(--f-display);">Sign in to SCMS</b>
         <p class="muted" style="font-size: 13px; margin-top: 4px;">Enter your university credentials to access your dashboard.</p>
       </div>
 
